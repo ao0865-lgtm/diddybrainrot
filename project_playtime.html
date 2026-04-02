@@ -1,1 +1,82 @@
-<!DOCTYPE html>\n<html lang="en">\n<head>\n    <meta charset="UTF-8">\n    <meta name="viewport" content="width=device-width, initial-scale=1.0">\n    <title>Project Playtime</title>\n    <style>\n        body { font-family: Arial, sans-serif; }\n        .train { position: relative; transition: transform 1s; }\n        .puzzle { width: 100px; height: 100px; border: 1px solid #000; display: inline-block; margin: 10px; }\n        .toy-part { display: none; }\n        .monster { display: none; }\n        .encounter { animation: shake 0.5s ease-in-out; }\n        @keyframes shake { 0% { transform: translate(0); } 25% { transform: translate(-4px, 0); } 50% { transform: translate(4px, 0); } 75% { transform: translate(-4px, 0); } 100% { transform: translate(0); } }\n    </style>\n</head>\n<body>\n    <h1>Project Playtime</h1>\n    <div class="train">Train: <span id="train-status">Arriving</span></div>\n    <div class="puzzle-pillars">\n        <div class="puzzle" id="puzzle1"></div>\n        <div class="puzzle" id="puzzle2"></div>\n    </div>\n    <div class="toy-parts">\n        <div class="toy-part" id="part1">Toy Part 1</div>\n        <div class="toy-part" id="part2">Toy Part 2</div>\n    </div>\n    <div class="monster" id="monster">Monster Encounter!</div>\n    <script>\n        let trainStatus = document.getElementById('train-status');\n        setTimeout(() => {\n            trainStatus.innerHTML = 'Departing';\n            document.querySelector('.train').style.transform = 'translateX(100px)';\n        }, 3000); // Train departs after 3 seconds\n        let puzzlePillars = document.querySelectorAll('.puzzle');\n        puzzlePillars.forEach(puzzle => {\n            puzzle.addEventListener('click', () => {\n                alert('Puzzle Solved!');\n            });\n        });\n        let toyParts = document.querySelectorAll('.toy-part');\n        toyParts.forEach(part => {\n            part.style.display = 'block';\n        });\n        let monster = document.getElementById('monster');\n        setTimeout(() => {\n            monster.style.display = 'block';\n            monster.classList.add('encounter');\n        }, 5000); // Monster encounter after 5 seconds\n    </script>\n</body>\n</html>
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Project Playtime Game</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        #gameCanvas { border: 1px solid #000; }
+        /* Add more styles as needed */
+    </style>
+</head>
+<body>
+    <h1>Project Playtime</h1>
+    <div id="gameUI">
+        <div id="hud">
+            <h2>Collect Toy Parts!</h2>
+            <p id="status"></p>
+            <p>Press WASD to Move</p>
+        </div>
+    </div>
+    <canvas id="gameCanvas" width="800" height="600"></canvas>
+    <script>
+        let canvas = document.getElementById('gameCanvas');
+        let ctx = canvas.getContext('2d');
+        let player = { x: 50, y: 50, width: 40, height: 40 };
+        let monsters = [];
+
+        // Initialize the game
+        function init() {
+            // Create puzzle pillars and puzzles here
+            createPuzzles();
+            animateTrain();
+            gameLoop();
+        }
+
+        function createPuzzles() {
+            // Example for a puzzle pillar setup
+            for (let i = 0; i < 6; i++) {
+                for (let j = 0; j < 3; j++) {
+                    // Create puzzle objects (color matching, etc.)
+                }
+            }
+        }
+
+        function animateTrain() {
+            // Code for train arrival and departure animations
+        }
+
+        function gameLoop() {
+            // Main game loop logic  
+            updatePlayerMovement();
+            checkWinConditions();
+            render();
+            requestAnimationFrame(gameLoop);
+        }
+
+        function updatePlayerMovement() {
+            document.addEventListener('keydown', (event) => {
+                switch(event.key) {
+                    case 'w': player.y -= 5; break;
+                    case 's': player.y += 5; break;
+                    case 'a': player.x -= 5; break;
+                    case 'd': player.x += 5; break;
+                }
+            });
+        }
+
+        function render() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = 'blue';
+            ctx.fillRect(player.x, player.y, player.width, player.height);
+            // Render monsters and puzzles
+        }
+
+        function checkWinConditions() {
+            // Code for win/loss checks
+        }
+
+        init();
+    </script>
+</body>
+</html>
